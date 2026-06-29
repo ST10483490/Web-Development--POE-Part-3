@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8">
+        <meta http-equiv="X-UA-Compatible" content="IE=edge">
+        <title>Order form</title>
+       
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <link rel="stylesheet" href="../css/styles.css">
+          <script src="../javaScript/JavaScript.js"></script>
+    </head>
+    <body>
+     <nav>
+         <a href ="index.html">Home</a>&nbsp;&nbsp;&nbsp;
+         <a href ="aboutUs.html">About Us</a>&nbsp;&nbsp;&nbsp;
+         <a href ="product.html">Product</a>&nbsp;&nbsp;&nbsp;
+         <a href ="orderForm.html">Order form</a>&nbsp;&nbsp;&nbsp;
+         <a href ="contact.html">Contact Us</a>
+      
+<style>
+
+/* Product cards */
+.product-card {
+  border: 1px solid #E91E63;
+  padding: 10px;
+  margin-bottom: 15px;
+  text-align: center;
+}
+
+/* Form */
+#custom-order {
+  border: 1px solid #E91E63;
+  padding: 15px;
+  margin-top: 20px;
+}
+#custom-order label {
+  display: block;
+  margin-top: 8px;
+}
+#custom-order input, textarea {
+  width: 100%;
+  margin-bottom: 10px;
+}
+nav a {
+  text-decoration: none;
+  color: #4E342E;
+  margin-right: 20px;
+  font-weight: 600;
+  transition: color 0.3s ease;
+}
+
+nav a:hover {
+  color: #E91E63;   /* raspberry pink on hover */
+}
+
+nav a:active {
+  color: #FFD54F;   /* buttery yellow when clicked */
+}
+
+</style>
+
+
+
+</nav>
+
+<h1>Customer order enquiry</h1>
+  <p>Welcome customer want to inquire about something?</p>  
+  
+  
+<form id="enquiryForm">
+  <!-- Name -->
+  <label for="name">Name:</label>
+  <input type="text" id="name" required>
+  <span class="error" id="nameError"></span>
+<br>
+  <!-- Email -->
+  <label for="email">Email:</label>
+  <input type="email" id="email" required>
+  <span class="error" id="emailError"></span>
+<br>
+  <!-- Cellphone -->
+  <label for="phone">Cellphone Number:</label>
+  <input type="tel" id="phone" required>
+  <span class="error" id="phoneError"></span>
+<br>
+  
+  <!-- Order Options -->
+  <label for="order">What would you like to order?</label>
+  <select id="order" required>
+    <option value="">-- Select an option --</option>
+    <option value="celebration">Celebration Cake</option>
+    <option value="wedding">Wedding Cake</option>
+    <option value="lunchbox">Lunch Box Cake</option>
+    <option value="cupcakes">Cupcakes</option>
+    <option value="cookies">Cookies</option>
+    <option value="others">Others</option>
+  </select>
+  <span class="error" id="orderError"></span>
+<br>
+
+<!-- Cake Size -->
+<label for="size">What size do you want?</label>
+<select id="size" required>
+  <option value="">-- Select a size --</option>
+  <option value="small">Small</option>
+  <option value="medium">Medium</option>
+  <option value="large">Large</option>
+  <option value="extra-large">Extra Large</option>
+</select>
+<span class="error" id="sizeError"></span>
+<br>
+<!-- Cake Flavour -->
+<label for="flavour">What flavour would you like?</label>
+<select id="flavour" required>
+  <option value="">-- Select a flavour --</option>
+  <option value="vanilla">Vanilla Pound Cake</option>
+  <option value="chocolate">Chocolate Flavor</option>
+  <option value="carrot-almond">Carrot Almond Cake</option>
+  <option value="red-velvet">Red Velvet Buttermilk Sponge Cake</option>
+</select>
+<span class="error" id="flavourError"></span>
+
+<!-- Collection or Delivery -->
+<label for="delivery">Collection or Delivery:</label>
+<select id="delivery" required>
+  <option value="">-- Select an option --</option>
+  <option value="collection">Collection</option>
+  <option value="delivery">Delivery</option>
+</select>
+<span class="error" id="deliveryError"></span>
+
+<br>
+<!-- Date and Time -->
+<label for="date">Date of Collection/Delivery:</label>
+<input type="date" id="date" required>
+<span class="error" id="dateError"></span>
+
+<br>
+<label for="time">Time of Collection/Delivery:</label>
+<input type="time" id="time" required>
+<span class="error" id="timeError"></span>
+
+<br>
+<!-- Preferred Colour -->
+<label for="colour">Do you have a preferred colour?</label>
+<input type="text" id="colour" placeholder="e.g. Pink, Blue, Gold, etc">
+<span class="error" id="colourError"></span>
+
+<br>
+<!-- Other Information -->
+<label for="otherInfo">If there's any other important information let us know below</label>
+<textarea id="otherInfo"></textarea>
+<span class="error" id="otherInfoError"></span>
+<br>
+
+<label for="enquiryType">Enquiry Type:</label>
+  <select id="enquiryType" required>
+    <option value="">--Select--</option>
+    <option value="product">Product Availability</option>
+    <option value="service">Service Request</option>
+    <option value="volunteer">Volunteer</option>
+    <option value="sponsor">Sponsor</option>
+  </select><br><br>
+
+  <label for="message">Message:</label><br>
+  <textarea id="message" rows="4" cols="40" required></textarea><br><br>
+
+  <!-- Submit -->
+  <button type="submit">Submit</button>
+
+</form>
+
+<script>
+form.addEventListener("submit", function(event) {
+  let valid = true;
+
+  // Name validation
+  const name = document.getElementById("name");
+  const nameError = document.getElementById("nameError");
+  if (name.value.trim() === "") {
+    nameError.textContent = "Name is required.";
+    valid = false;
+  } else {
+    nameError.textContent = "";
+  }
+
+  // Email validation
+  const email = document.getElementById("email");
+  const emailError = document.getElementById("emailError");
+  if (!email.value.includes("@")) {
+    emailError.textContent = "Please enter a valid email address.";
+    valid = false;
+  } else {
+    emailError.textContent = "";
+  }
+
+  // Message validation
+  const message = document.getElementById("message");
+  const messageError = document.getElementById("messageError");
+  if (message.value.trim() === "") {
+    messageError.textContent = "Message cannot be empty.";
+    valid = false;
+  } else {
+    messageError.textContent = "";
+  }
+
+  if (!valid) {
+    event.preventDefault(); // stop form submission
+  }
+});
+
+// Orderform updated with AJAX
+function sanitizeInput(input) {
+  return input.replace(/<[^>]*>?/gm, '').replace(/[{}<>]/g, '').trim();
+}
+
+document.getElementById("enquiryForm").addEventListener("submit", function(event) {
+  event.preventDefault(); // stop normal form submission
+
+  const name = sanitizeInput(document.getElementById("name").value);
+  const email = sanitizeInput(document.getElementById("email").value);
+  const enquiryType = sanitizeInput(document.getElementById("enquiryType").value);
+  const message = sanitizeInput(document.getElementById("message").value);
+
+  if (name.length < 3 || !email.includes("@") || message.length < 10) {
+    alert("Please check your input. Name ≥ 3 chars, valid email, message ≥ 10 chars.");
+    return;
+  }
+
+  // AJAX submission using fetch
+  fetch("submitForm.php", {
+    method: "POST",
+    headers: { "Content-Type": "application/x-www-form-urlencoded" },
+    body: `name=${encodeURIComponent(name)}&email=${encodeURIComponent(email)}&enquiryType=${encodeURIComponent(enquiryType)}&message=${encodeURIComponent(message)}`
+  })
+  .then(response => response.text())
+  .then(data => {
+    alert("Server response: " + data);
+  })
+  .catch(error => {
+    alert("Error submitting form: " + error);
+  });
+});
+
+
+</script>
+
+</body>
+</html>

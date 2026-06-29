@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+ <html lang="en">
+    <head>
+        <meta charset="utf-8">
+        <meta http-equiv="X-UA-Compatible" content="IE=edge">
+        <title>Contact</title>
+       
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+         <link rel="stylesheet" href="../css/styles.css">
+          <script src="../javaScript/JavaScript.js"></script>
+
+    </head>
+    
+    <body>
+
+     <nav>
+         <a href ="index.html">Home</a>
+    
+
+    </nav>
+  
+  <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3310.496707501194!2d18.424746799999998!3d-33.928350699999996!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x1dcc677cfe711e1f%3A0x67a5c60940b53014!2sCharly&#39;s%20Bakery!5e0!3m2!1sen!2sza!4v1782728461304!5m2!1sen!2sza" width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="strict-origin-when-cross-origin"
+  class="map-frame"
+  ></iframe>
+  
+
+
+<h1>Open Hours</h1>
+<p>Mondays-Fridays:8am to 5pm</p>
+<p>Sarturdays:8:30am-2pm</p>
+<p>Sundays-Closed (including Public Holidays)</p>
+
+<h2>Contact Us</h2>
+<p>Call: +27 78 101 9183</p>
+<p>Email: hello@charlysbakery.com</p>
+<p>Located in Distric 6 Cape Town</p>
+<p>8001 South Africa</p>
+
+<h2>Contact Form</h2>
+<form id="contactForm">
+  <label for="name">Full Name:</label>
+  <input type="text" id="name" required><br><br>
+
+  <label for="email">Email:</label>
+  <input type="email" id="email" required><br><br>
+
+  <label for="messageType">Message Type:</label>
+  <select id="messageType" required>
+    <option value="">--Select--</option>
+    <option value="feedback">Feedback</option>
+    <option value="complaint">Complaint</option>
+    <option value="general">General Message</option>
+  </select><br><br>
+
+  <label for="message">Message:</label><br>
+  <textarea id="message" rows="4" cols="40" required></textarea><br><br>
+
+  <button type="submit">Send Message</button>
+</form>
+
+
+
+
+  <footer>
+<a href="https://charlysbakery.co.za/privacy-policy/">Private policy</a> <br>
+<a href="https://charlysbakery.co.za/terms-conditions/" >Terms and conditions</a> 
+<p>© 2026 Charlys Bakery | Follow us on Instagram, Facebook, X</p>
+  
+<a href="https://www.facebook.com/charlysbakery/" ><img src="../Media/Facebook image2.png" alt="Facebook"></a>
+<a href="https://www.instagram.com/explore/locations/659886/charlys-bakery/"><img src="../Media/Instargram (2).png" alt="instagram"></a>
+<a href="https://x.com/charlysbakery"><img src="../Media/Logo (2).jpg" alt="Media logo"></a>
+
+
+  </footer>
+
+<script>
+function sanitizeInput(input) {
+  return input.replace(/<[^>]*>?/gm, '').replace(/[{}<>]/g, '').trim();
+}
+
+document.getElementById("contactForm").addEventListener("submit", function(event) {
+  const name = sanitizeInput(document.getElementById("name").value);
+  const email = sanitizeInput(document.getElementById("email").value);
+  const message = sanitizeInput(document.getElementById("message").value);
+
+  if (name === "" || email === "" || message === "") {
+    alert("Invalid input detected. Please correct your details.");
+    event.preventDefault();
+  } else {
+    alert("Thank you, " + name + ". Your message has been sent!");
+    // In a real backend, this would compile into an email and send to the organisation
+  }
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+
+# Block admin or private areas
+Disallow: /admin/
+Disallow: /private/
